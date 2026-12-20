@@ -30,6 +30,7 @@ public class Resolver {
         public int kind;
         public String src = "";
         public boolean hls;
+        public boolean needsCapture;
         public List<Quality> qualities = new ArrayList<>();
     }
 
@@ -44,7 +45,10 @@ public class Resolver {
         p.url = url;
         p.kind = LinkParser.kind(url);
         if (p.kind == LinkParser.PLATFORM) {
-            return PlatformResolver.info(url);
+            p.needsCapture = true;
+            p.title = LinkParser.titleFromUrl(url);
+            p.qualities.add(new Quality("capture", "التقاط من الصفحة", 0, 0));
+            return p;
         }
         if (p.kind == LinkParser.HLS) {
             p.hls = true;
@@ -63,7 +67,7 @@ public class Resolver {
                 c.setConnectTimeout(15000);
                 c.setReadTimeout(15000);
                 c.setInstanceFollowRedirects(true);
-                c.setRequestProperty("User-Agent", PlatformResolver.UA);
+                Http.apply(c, null);
                 int code = c.getResponseCode();
                 String type = String.valueOf(c.getContentType());
                 if (code < 400 && (type.contains("video") || type.contains("audio") || type.contains("octet-stream"))) {
@@ -88,7 +92,7 @@ public class Resolver {
             c.setConnectTimeout(15000);
             c.setReadTimeout(15000);
             c.setInstanceFollowRedirects(true);
-            c.setRequestProperty("User-Agent", PlatformResolver.UA);
+            Http.apply(c, null);
             int code = c.getResponseCode();
             if (code >= 400) throw new ResolveException("تعذّر الوصول إلى الرابط (رمز " + code + "). قد يكون الرابط تالفاً أو خاصاً.");
             p.mime = String.valueOf(c.getContentType());
@@ -117,9 +121,13 @@ public class Resolver {
     }
 
     public static List<Quality> hlsQualities(String url) {
+        return hlsQualities(url, null);
+    }
+
+    public static List<Quality> hlsQualities(String url, String referer) {
         List<Quality> out = new ArrayList<>();
         try {
-            String text = fetch(url);
+            String text = fetch(url, referer);
             String[] lines = text.split("\\r?\\n");
             String pendingBand = null;
             for (String line : lines) {
@@ -149,10 +157,14 @@ public class Resolver {
     }
 
     public static String fetch(String url) throws Exception {
+        return fetch(url, null);
+    }
+
+    public static String fetch(String url, String referer) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(15000);
         c.setReadTimeout(20000);
-        c.setRequestProperty("User-Agent", PlatformResolver.UA);
+        Http.apply(c, referer);
         StringBuilder sb = new StringBuilder();
         BufferedReader r = new BufferedReader(new InputStreamReader(c.getInputStream(), "UTF-8"));
         String line;

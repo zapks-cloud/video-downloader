@@ -6,7 +6,7 @@
 A fully Arabic (RTL) Android app that downloads videos from links, stores them inside the app, and plays them there. No ads, no sign-in.
 
 - **Package:** `com.zaid.vdl`
-- **Version:** 1.0.0 (versionCode 1)
+- **Version:** 1.1.0 (versionCode 2)
 - **Min SDK:** 24 (Android 7.0) · **Target SDK:** 35
 - **Developer:** ZA ID LH
 - **APK:** [Releases](../../releases)
@@ -57,19 +57,26 @@ A fully Arabic (RTL) Android app that downloads videos from links, stores them i
 
 ## دعم المنصات (يوتيوب، فيسبوك، انستغرام، تيك توك)
 
-هذه الروابط تحتاج خادماً وسيطاً يعمل عليه `yt-dlp`؛ لا يمكن استخراجها داخل التطبيق وحده.
-التطبيق يدعم ذلك عبر حقل **«خادم استخراج روابط المنصات»** في الإعدادات، ويتوقّع واجهة من نقطتين:
+لا يوجد خادم ولا اشتراك ولا حساب سحابي. الاستخراج كله داخل الجهاز عبر **متصفح التقاط** مدمج:
 
-```
-POST {server}/info      body: {"url": "..."}
-     → {"title": "...", "duration": 123, "thumbnail": "https://...",
-        "formats": [{"id": "137", "label": "1080p", "height": 1080, "filesize": 12345678}]}
+- **فيسبوك (الفيديوهات العامة):** قراءة صفحة الفيديو مباشرة (HTTP + JSON) واستخراج روابط `fbcdn` الموقّعة. نفس الطريقة المستخدمة في تطبيق «مشغل قوائم فيسبوك» الذي يعمل على جهازه.
+- **انستغرام / تيك توك / أي موقع آخر:** متصفح داخلي يشغّل الصفحة، مع التقاط:
+  - طلبات الشبكة (`shouldInterceptRequest`) لأي رابط `.mp4` أو `.m3u8`،
+  - عناصر `<video>` و`<source>` في الصفحة،
+  - بيانات `JSON-LD` (`contentUrl`)،
+  - اعتراض `XMLHttpRequest` و`fetch` و`HTMLMediaElement.play` عبر JavaScript.
+- **يوتيوب:** يحمي روابطه بتوقيعات ومفتاح تشغيل (PoToken). الالتقاط قد يعرض رابطاً لكن التنزيل قد يُرفض (403). التطبيق **لا يعد بالنجاح**: يعرض ما وجده فعلاً، وإن لم يجد شيئاً يقول «لم يُعثر على رابط قابل للتحميل».
 
-GET  {server}/download?url=...&format=...
-     → تدفّق ملف الفيديو (stream)
-```
+### الحالة كما هي بصراحة
 
-بدون ضبط هذا الحقل تعمل الروابط المباشرة وHLS فقط، وتظهر رسالة عربية واضحة تشرح أن روابط المنصات تحتاج خادماً لم يُضبط بعد.
+| المنصة | الحالة في هذا الإصدار |
+|---|---|
+| فيسبوك (عام) | استخراج تلقائي من الصفحة — الأرجح نجاحاً |
+| تيك توك (عام) | التقاط من الشبكة/الصفحة بعد تشغيل الفيديو |
+| انستغرام | التقاط من الشبكة/الصفحة؛ بعض المنشورات تتطلب تسجيل دخول |
+| يوتيوب | غالباً يفشل بسبب التوقيعات — لا يُعرض كدعم مضمون |
+
+الفيديوهات التي تحتاج تسجيل دخول: سجّل الدخول مرة واحدة داخل متصفح الالتقاط، وستُستخدم الكوكيز نفسها عند التنزيل.
 
 ## البناء
 
@@ -110,6 +117,8 @@ SDK=/path/to/android-sdk ./build.sh
 ```
 src/com/zaid/vdl/
   App.java, Prefs.java, Db.java            التهيئة، الإعدادات، قاعدة SQLite
+  WebExtractActivity.java, MediaCapture.java  متصفح الالتقاط وحقن JavaScript
+  FbExtractor.java                         استخراج فيديوهات فيسبوك العامة
   DownloadManagerX.java, DownloadService.java   محرك التحميل المتوازي والخدمة الأمامية
   HlsDownloader.java, Aes.java             تنزيل بث HLS وفك AES-128
   Resolver.java, PlatformResolver.java     تحليل الروابط وواجهة خادم المنصات

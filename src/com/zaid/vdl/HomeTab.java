@@ -89,6 +89,17 @@ public class HomeTab extends BaseTab {
         addAllBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View view) { addMany(); }
         });
+        v.findViewById(R.id.openBrowser).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                String u = urlInput.getText().toString().trim();
+                if (u.isEmpty()) u = clipboardUrl();
+                if (u.isEmpty()) {
+                    toast("الصق رابط منصة أولاً ثم اضغط هنا");
+                    return;
+                }
+                openCapture(u);
+            }
+        });
         v.findViewById(R.id.seeAll).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View view) { act.openDownloads(); }
         });
@@ -138,6 +149,21 @@ public class HomeTab extends BaseTab {
             @Override public void run() {
                 try {
                     final Resolver.Preview p = Resolver.resolve(url);
+                    if (p.needsCapture) {
+                        if (FbExtractor.isFacebook(p.url)) {
+                            final List<FbExtractor.Media> fb = FbExtractor.extract(p.url);
+                            if (!fb.isEmpty()) {
+                                h.post(new Runnable() {
+                                    @Override public void run() { showFb(p.url, fb); }
+                                });
+                                return;
+                            }
+                        }
+                        h.post(new Runnable() {
+                            @Override public void run() { openCapture(p.url); }
+                        });
+                        return;
+                    }
                     h.post(new Runnable() {
                         @Override public void run() { showPreview(p); }
                     });
@@ -188,7 +214,7 @@ public class HomeTab extends BaseTab {
                     try {
                         HttpURLConnection c = (HttpURLConnection) new URL(p.thumb).openConnection();
                         c.setConnectTimeout(10000);
-                        c.setRequestProperty("User-Agent", PlatformResolver.UA);
+                        c.setRequestProperty("User-Agent", Http.UA);
                         InputStream in = c.getInputStream();
                         final Bitmap bmp = BitmapFactory.decodeStream(in);
                         in.close();
@@ -250,12 +276,8 @@ public class HomeTab extends BaseTab {
                 it.title = p.title;
                 it.mime = p.mime;
                 it.quality = q.label;
-                it.src = p.kind == LinkParser.PLATFORM ? "platform" : (p.hls ? "hls" : "direct");
-                if (p.kind == LinkParser.PLATFORM) {
-                    it.url = PlatformResolver.downloadUrl(p.url, q.id);
-                } else {
-                    it.url = p.url;
-                }
+                it.src = "";
+                it.url = p.url;
                 if (p.kind == LinkParser.HLS || p.hls) it.quality = q.height > 0 ? q.height + "p" : Prefs.quality();
                 if (q.label.contains("صوت")) it.audio = 1;
                 if (q.size > 0) it.total = q.size;
@@ -270,6 +292,54 @@ public class HomeTab extends BaseTab {
 
     private int dp(int v) {
         return (int) (v * act.getResources().getDisplayMetrics().density);
+    }
+
+    private String clipboardUrl() {
+        try {
+            ClipboardManager cm = (ClipboardManager) act.getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm != null && cm.hasPrimaryClip()) {
+                ClipData cd = cm.getPrimaryClip();
+                if (cd != null && cd.getItemCount() > 0) {
+                    CharSequence t = cd.getItemAt(0).coerceToText(act);
+                    if (t != null) return LinkParser.firstUrl(t.toString());
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return "";
+    }
+
+    private void openCapture(String url) {
+        android.content.Intent i = new android.content.Intent(act, WebExtractActivity.class);
+        i.putExtra(WebExtractActivity.EXTRA_URL, url);
+        act.startActivity(i);
+    }
+
+    private void showFb(final String pageUrl, final List<FbExtractor.Media> media) {
+        String[] labels = new String[media.size()];
+        for (int i = 0; i < media.size(); i++) {
+            FbExtractor.Media m = media.get(i);
+            String host = "fbcdn";
+            try { host = android.net.Uri.parse(m.url).getHost(); } catch (Exception ignored) { }
+            labels[i] = "جودة " + m.label + " — " + host;
+        }
+        new android.app.AlertDialog.Builder(act)
+                .setTitle("فيديو فيسبوك")
+                .setItems(labels, new android.content.DialogInterface.OnClickListener() {
+                    @Override public void onClick(android.content.DialogInterface d, int which) {
+                        FbExtractor.Media m = media.get(which);
+                        DownloadItem it = new DownloadItem();
+                        it.url = m.url;
+                        it.src = pageUrl;
+                        it.title = LinkParser.titleFromUrl(pageUrl);
+                        it.quality = m.label;
+                        DownloadManagerX.get().enqueue(it);
+                        toast("بدأ التحميل");
+                        act.openDownloads();
+                    }
+                })
+                .setNegativeButton("إلغاء", null)
+                .show();
     }
 
     private void addMany() {
@@ -289,17 +359,14 @@ public class HomeTab extends BaseTab {
                         DownloadItem it = new DownloadItem();
                         it.title = p.title;
                         it.mime = p.mime;
-                        it.src = p.kind == LinkParser.PLATFORM ? "platform" : (p.hls ? "hls" : "direct");
-                        it.quality = Prefs.quality();
-                        if (p.kind == LinkParser.PLATFORM) {
-                            Resolver.Quality best = p.qualities.isEmpty() ? null : p.qualities.get(0);
-                            it.url = PlatformResolver.downloadUrl(p.url, best == null ? "best" : best.id);
-                            it.quality = best == null ? "الأفضل" : best.label;
-                            if (best != null && best.size > 0) it.total = best.size;
-                        } else {
-                            it.url = p.url;
-                            if (p.size > 0) it.total = p.size;
+                        if (p.needsCapture) {
+                            fail++;
+                            continue;
                         }
+                        it.src = "";
+                        it.quality = Prefs.quality();
+                        it.url = p.url;
+                        if (p.size > 0) it.total = p.size;
                         DownloadManagerX.get().enqueue(it);
                         ok++;
                     } catch (Exception e) {

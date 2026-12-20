@@ -14,12 +14,13 @@ public class HlsDownloader {
 
     public static void download(DownloadItem it, File part, Sink sink) throws Exception {
         String base = it.url;
-        String playlist = Resolver.fetch(base);
+        String referer = it.src;
+        String playlist = Resolver.fetch(base, referer);
         if (playlist.contains("#EXT-X-STREAM-INF")) {
             String variant = Resolver.pickHls(base, it.quality);
             if (!variant.equals(base)) {
                 base = variant;
-                playlist = Resolver.fetch(base);
+                playlist = Resolver.fetch(base, referer);
             }
         }
         List<String> segments = new ArrayList<>();
@@ -40,7 +41,7 @@ public class HlsDownloader {
         }
         if (segments.isEmpty()) throw new java.io.IOException("ملف البث لا يحتوي على مقاطع قابلة للتحميل");
         if (keyUri != null) {
-            key = Resolver.fetch(Resolver.absolute(base, keyUri)).getBytes("ISO-8859-1");
+            key = Resolver.fetch(Resolver.absolute(base, keyUri), referer).getBytes("ISO-8859-1");
         }
         it.total = segments.size();
         it.done = 0;
@@ -48,7 +49,7 @@ public class HlsDownloader {
         try {
             for (int i = 0; i < segments.size(); i++) {
                 sink.check();
-                byte[] data = fetchBytes(segments.get(i));
+                byte[] data = fetchBytes(segments.get(i), referer);
                 if (key != null && data.length > 16) {
                     byte[] iv = ivHex != null ? hexToBytes(ivHex.replace("0x", "")) : sequenceIv(i);
                     data = Aes.decrypt(data, key, iv);
@@ -89,11 +90,11 @@ public class HlsDownloader {
         return e > s ? line.substring(s, e) : null;
     }
 
-    private static byte[] fetchBytes(String url) throws Exception {
+    private static byte[] fetchBytes(String url, String referer) throws Exception {
         java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
         c.setConnectTimeout(20000);
         c.setReadTimeout(30000);
-        c.setRequestProperty("User-Agent", PlatformResolver.UA);
+        Http.apply(c, referer);
         java.io.InputStream in = c.getInputStream();
         java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream();
         byte[] buf = new byte[32768];

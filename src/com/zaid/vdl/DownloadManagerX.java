@@ -358,8 +358,8 @@ public class DownloadManagerX {
     private String message(Exception e) {
         String m = e.getMessage();
         if (m == null || m.trim().isEmpty()) m = "تعذّر إكمال التحميل";
-        if (m.contains("HTTP 403")) return "الرابط محمي (403). جرّب رابطاً آخر أو استخدم خادم الاستخراج.";
-        if (m.contains("HTTP 404")) return "الملف غير موجود (404).";
+        if (m.contains("HTTP 403")) return "الرابط محمي (403) — غالباً انتهت صلاحية الرابط الموقّع. أعد الالتقاط من المتصفح ثم حمّل من جديد.";
+        if (m.contains("HTTP 404")) return "الملف غير موجود (404) — قد يكون الرابط قديماً أو منتهي الصلاحية.";
         if (m.contains("ENOSPC")) return "المساحة غير كافية على الهاتف.";
         return m;
     }
@@ -371,7 +371,7 @@ public class DownloadManagerX {
         con.setConnectTimeout(20000);
         con.setReadTimeout(30000);
         con.setInstanceFollowRedirects(true);
-        con.setRequestProperty("User-Agent", PlatformResolver.UA);
+        Http.apply(con, it.src);
         if (start > 0) con.setRequestProperty("Range", "bytes=" + start + "-");
         int code = con.getResponseCode();
         if (code == 416) {

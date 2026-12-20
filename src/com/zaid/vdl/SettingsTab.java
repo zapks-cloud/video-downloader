@@ -12,7 +12,7 @@ import java.io.File;
 
 public class SettingsTab extends BaseTab {
 
-    private TextView valQuality, valParallel, valServer, valStorage, valCache, valTheme, valVersion;
+    private TextView valQuality, valParallel, valCapture, valStorage, valCache, valTheme, valVersion;
     private Switch swWifi, swLock;
 
     public SettingsTab(MainActivity a) { super(a); }
@@ -22,7 +22,7 @@ public class SettingsTab extends BaseTab {
     @Override protected void bind(View v) {
         valQuality = v.findViewById(R.id.valQuality);
         valParallel = v.findViewById(R.id.valParallel);
-        valServer = v.findViewById(R.id.valServer);
+        valCapture = v.findViewById(R.id.valCapture);
         valStorage = v.findViewById(R.id.valStorage);
         valCache = v.findViewById(R.id.valCache);
         valTheme = v.findViewById(R.id.valTheme);
@@ -36,8 +36,8 @@ public class SettingsTab extends BaseTab {
         v.findViewById(R.id.rowParallel).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View view) { chooseParallel(); }
         });
-        v.findViewById(R.id.rowServer).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View view) { editServer(); }
+        v.findViewById(R.id.rowCapture).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View view) { captureInfo(); }
         });
         v.findViewById(R.id.rowStorage).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View view) { storageInfo(); }
@@ -76,9 +76,7 @@ public class SettingsTab extends BaseTab {
     @Override public void refresh() {
         valQuality.setText(Prefs.quality().equals("audio") ? "صوت فقط" : Prefs.quality());
         valParallel.setText(String.valueOf(Prefs.parallel()));
-        String s = PlatformResolver.server();
-        valServer.setText(s.isEmpty() ? "غير مفعّل" : "مضبوط");
-        valServer.setTextColor(act.getColor(s.isEmpty() ? R.color.text_dim : R.color.accent));
+        valCapture.setText("داخل التطبيق");
         valStorage.setText("ذاكرة التطبيق");
         valCache.setText(Utils.bytes(cacheSize()));
         swWifi.setChecked(Prefs.wifiOnly());
@@ -139,25 +137,16 @@ public class SettingsTab extends BaseTab {
                 }).show();
     }
 
-    private void editServer() {
-        final EditText e = new EditText(act);
-        e.setText(Prefs.server());
-        e.setHint("https://example.com");
-        e.setTextColor(act.getColor(R.color.text));
-        e.setTextSize(14);
+    private void captureInfo() {
         new android.app.AlertDialog.Builder(act)
-                .setTitle("خادم استخراج روابط المنصات")
-                .setMessage("عنوان خادم yt-dlp الذي يوفّر /info و /download. اتركه فارغاً لتعطيل دعم المنصات.")
-                .setView(e)
-                .setNegativeButton("إلغاء", null)
-                .setPositiveButton("حفظ", new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface d, int w) {
-                        String s = e.getText().toString().trim();
-                        Prefs.set("server", s);
-                        refresh();
-                        Toast.makeText(act, s.isEmpty() ? "عُطّل دعم المنصات" : "حُفظ عنوان الخادم", Toast.LENGTH_SHORT).show();
-                    }
-                }).show();
+                .setTitle("التقاط روابط المنصات")
+                .setMessage("لا يوجد خادم ولا اشتراك: التطبيق يفتح الصفحة في متصفح داخلي ويقرأ رابط الوسائط منها (طلبات الشبكة، عناصر video، وJSON-LD).\n\n"
+                        + "• فيسبوك (عام): استخراج تلقائي من الصفحة، وهو الأكثر نجاحاً.\n"
+                        + "• انستغرام وتيك توك: شغّل الفيديو داخل المتصفح ثم اضغط «التقاط».\n"
+                        + "• يوتيوب: يحمي روابطه بتوقيعات ومفتاح تشغيل؛ الالتقاط قد لا ينجح، وسنقول ذلك بصراحة بدل إظهار نجاح وهمي.\n\n"
+                        + "للفيديوهات التي تحتاج تسجيل دخول، سجّل الدخول داخل المتصفح مرة واحدة وستُستخدم الكوكيز في التنزيل.")
+                .setPositiveButton("حسناً", null)
+                .show();
     }
 
     private void storageInfo() {

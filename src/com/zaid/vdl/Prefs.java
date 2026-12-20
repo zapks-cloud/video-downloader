@@ -20,7 +20,6 @@ public class Prefs {
     public static int parallel() { return Math.max(1, Math.min(5, getInt("parallel", 3))); }
     public static boolean wifiOnly() { return getBool("wifiOnly", false); }
     public static String quality() { return get("quality", "720p"); }
-    public static String server() { return get("server", ""); }
     public static boolean lockEnabled() { return getBool("lock", false); }
     public static String pin() { return get("pin", ""); }
     public static boolean biometric() { return getBool("bio", true); }
