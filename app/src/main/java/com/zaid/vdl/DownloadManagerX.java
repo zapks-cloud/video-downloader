@@ -12,7 +12,11 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -282,7 +286,9 @@ public class DownloadManagerX {
             Db.get().updateProgress(it.id, it.done, it.total, DownloadItem.RUNNING);
             fire();
 
-            if (item.url.toLowerCase().contains(".m3u8")) {
+            if (item.url.startsWith(Resolver.ENGINE_PREFIX)) {
+                engineDownload(item, part);
+            } else if (item.url.toLowerCase().contains(".m3u8")) {
                 HlsDownloader.download(item, part, new HlsDownloader.Sink() {
                     @Override public void onProgress(long done, long total) {
                         Db.get().updateProgress(item.id, done, total, DownloadItem.RUNNING);
@@ -363,6 +369,76 @@ public class DownloadManagerX {
         if (m.contains("HTTP 404")) return "الملف غير موجود (404) — قد يكون الرابط قديماً أو منتهي الصلاحية.";
         if (m.contains("ENOSPC")) return "المساحة غير كافية على الهاتف.";
         return m;
+    }
+
+    private String readAll(File f) {
+        StringBuilder sb = new StringBuilder();
+        BufferedReader r = null;
+        try {
+            r = new BufferedReader(new FileReader(f));
+            String line;
+            while ((line = r.readLine()) != null) sb.append(line);
+        } catch (Exception ignored) {
+        } finally {
+            if (r != null) try { r.close(); } catch (Exception ignored) { }
+        }
+        return sb.toString();
+    }
+
+    /** ينزّل بمحرك yt-dlp داخل التطبيق ويكتب الناتج في ملف الجزء نفسه ليكمل المسار العادي. */
+    private void engineDownload(final DownloadItem it, File part) throws Exception {
+        final String real = it.url.substring(Resolver.ENGINE_PREFIX.length());
+        final File prog = new File(ctx.getCacheDir(), "ytp_" + it.id + ".json");
+        final File cancel = new File(ctx.getCacheDir(), "ytc_" + it.id);
+        if (prog.exists()) prog.delete();
+        if (cancel.exists()) cancel.delete();
+        final String outTmpl = new File(videosDir(), "eng_" + it.id + ".%(ext)s").getAbsolutePath();
+        final long id = it.id;
+
+        Thread poller = new Thread(new Runnable() {
+            @Override public void run() {
+                while (running.contains(id)) {
+                    try { Thread.sleep(800); } catch (InterruptedException e) { return; }
+                    Integer c = control.get(id);
+                    if (c != null && c == CTRL_PAUSE) {
+                        try { if (!cancel.exists()) cancel.createNewFile(); } catch (Exception ignored) { }
+                    }
+                    try {
+                        if (!prog.exists()) continue;
+                        JSONObject o = new JSONObject(readAll(prog));
+                        long done = o.optLong("done");
+                        long total = o.optLong("total");
+                        if (total > 1) {
+                            Db.get().updateProgress(id, done, total, DownloadItem.RUNNING);
+                            fire();
+                        }
+                    } catch (Exception ignored) { }
+                }
+            }
+        }, "ytdlp-progress");
+        poller.setDaemon(true);
+        poller.start();
+
+        String fmt = it.quality == null || it.quality.isEmpty() ? null : it.quality;
+        String res = YtDlp.download(real, outTmpl, fmt, prog.getAbsolutePath(), cancel.getAbsolutePath());
+        JSONObject o = new JSONObject(res);
+        if (o.has("error")) {
+            String code = o.optString("error");
+            String detail = o.optString("detail", "");
+            if (detail.contains("cancelled")) throw new StopException(CTRL_PAUSE);
+            if ("private".equals(code)) throw new java.io.IOException("هذا الفيديو خاص أو يحتاج تسجيل دخول — سجّل الدخول من متصفح الالتقاط ثم أعد المحاولة.");
+            if ("drm".equals(code)) throw new java.io.IOException("هذا المحتوى محمي (DRM) ولا يمكن تحميله.");
+            if ("limit".equals(code)) throw new java.io.IOException("بلغتَ حد التنزيل في الموقع. أعد المحاولة لاحقاً.");
+            throw new java.io.IOException("تعذّر التنزيل بالمحرك: " + detail);
+        }
+        File out = new File(o.optString("path"));
+        if (!out.exists()) throw new java.io.IOException("لم يُنتج المحرك ملفاً.");
+        if (part.exists()) part.delete();
+        if (!out.renameTo(part)) {
+            copyFile(out, part);
+            out.delete();
+        }
+        if (prog.exists()) prog.delete();
     }
 
     private void directDownload(DownloadItem it, File part) throws Exception {

@@ -10,6 +10,9 @@ import java.util.Locale;
 
 public class Resolver {
 
+    /** بادئة تعني: نزّل هذا الرابط بمحرك yt-dlp لا بمحرك HTTP البسيط. */
+    public static final String ENGINE_PREFIX = "ytdlp:";
+
     public static class Quality {
         public String id;
         public String label;
@@ -38,12 +41,24 @@ public class Resolver {
         public ResolveException(String m) { super(m); }
     }
 
+    /** آخر سبب فشل من محرك yt-dlp، لعرضه إن فشل الالتقاط أيضاً. */
+    public static String lastYtError = "";
+
     public static Preview resolve(String rawUrl) throws Exception {
         String url = rawUrl == null ? "" : rawUrl.trim();
         if (!LinkParser.looksLikeUrl(url)) throw new ResolveException("الرابط غير صالح. تأكد أنه يبدأ بـ http أو https.");
         Preview p = new Preview();
         p.url = url;
         p.kind = LinkParser.kind(url);
+        if (p.kind == LinkParser.PLATFORM && YtDlp.ready()) {
+            try {
+                Resolver.Preview ep = YtDlp.resolve(url);
+                ep.url = ENGINE_PREFIX + url;
+                return ep;
+            } catch (ResolveException yte) {
+                lastYtError = yte.getMessage();
+            }
+        }
         if (p.kind == LinkParser.PLATFORM) {
             p.needsCapture = true;
             p.title = LinkParser.titleFromUrl(url);

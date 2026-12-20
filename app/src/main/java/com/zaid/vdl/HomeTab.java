@@ -343,7 +343,7 @@ public class HomeTab extends BaseTab {
                 Resolver.Quality q = p.qualities.isEmpty() ? new Resolver.Quality("best", "الأفضل", 0, 0) : p.qualities.get(selected[0]);
                 it.title = p.title;
                 it.mime = p.mime;
-                it.quality = q.label;
+                it.quality = p.url.startsWith(Resolver.ENGINE_PREFIX) ? q.id : q.label;
                 it.src = "";
                 it.url = p.url;
                 if (p.kind == LinkParser.HLS || p.hls) it.quality = q.height > 0 ? q.height + "p" : Prefs.quality();

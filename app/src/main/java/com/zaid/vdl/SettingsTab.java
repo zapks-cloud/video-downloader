@@ -75,6 +75,53 @@ public class SettingsTab extends BaseTab {
             @Override public void onClick(View view) { swLock.performClick(); }
         });
         addSitesRow(v);
+        addEngineRow(v);
+    }
+
+    private void addEngineRow(View root) {
+        ViewGroup container = (ViewGroup) ((ViewGroup) root).getChildAt(0);
+        if (container == null) return;
+        int d = (int) act.getResources().getDisplayMetrics().density;
+        LinearLayout row = new LinearLayout(act);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        row.setBackgroundResource(R.drawable.bg_card);
+        row.setPadding(16 * d, 0, 16 * d, 0);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 60 * d);
+        lp.topMargin = 12 * d;
+        row.setLayoutParams(lp);
+        ImageView ic = new ImageView(act);
+        ic.setImageResource(R.drawable.ic_update);
+        ic.setColorFilter(act.getColor(R.color.text_dim));
+        row.addView(ic, new LinearLayout.LayoutParams(20 * d, 20 * d));
+        TextView label = new TextView(act);
+        label.setText("محرك الاستخراج (yt-dlp)");
+        label.setTextSize(14);
+        label.setTextColor(act.getColor(R.color.text));
+        LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        llp.setMarginStart(12 * d);
+        row.addView(label, llp);
+        TextView val = new TextView(act);
+        val.setText(YtDlp.ready() ? YtDlp.version() : "غير جاهز");
+        val.setTextSize(13);
+        val.setTextColor(act.getColor(R.color.accent));
+        row.addView(val);
+        row.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                new android.app.AlertDialog.Builder(act)
+                        .setTitle("تحديث محرك الاستخراج")
+                        .setMessage("ينزّل أحدث نسخة رسمية من yt-dlp داخل التطبيق (بضع ميغابايت). لا خادم ولا حساب. بعد التحديث أعد فتح التطبيق.")
+                        .setPositiveButton("حدّث", new android.content.DialogInterface.OnClickListener() {
+                            @Override public void onClick(android.content.DialogInterface d2, int w) {
+                                EngineUpdater.update(act, null);
+                            }
+                        })
+                        .setNegativeButton("إلغاء", null)
+                        .show();
+            }
+        });
+        container.addView(row);
     }
 
     private void addSitesRow(View root) {

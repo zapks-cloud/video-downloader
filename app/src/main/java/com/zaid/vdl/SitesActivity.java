@@ -168,12 +168,21 @@ public class SitesActivity extends Activity {
 
     private void detail(final SiteConfig.Site s) {
         StringBuilder sb = new StringBuilder();
-        sb.append(SiteConfig.statusLabel(s.status)).append("\n\n");
+        String ex = "";
+        if (YtDlp.ready() && !s.hosts.isEmpty()) {
+            try { ex = YtDlp.extractorFor("https://" + s.hosts.get(0) + "/"); } catch (Throwable ignored) { }
+        }
+        boolean engineOk = ex != null && !ex.isEmpty();
+        String statusLine = engineOk ? "مدعوم بمحرك yt-dlp" : SiteConfig.statusLabel(s.status);
+        sb.append(statusLine).append("\n\n");
         if (!s.note.isEmpty()) sb.append(s.note).append("\n\n");
         sb.append("التصنيف: ").append(s.category).append("\n");
         if (!s.hosts.isEmpty()) sb.append("المضيف: ").append(join(s.hosts)).append("\n");
         if (!s.qualities.isEmpty()) sb.append("الجودات: ").append(join(s.qualities)).append("\n");
         sb.append(s.login ? "يحتاج تسجيل دخول غالباً — يمكنك تسجيله داخل المتصفح." : "لا يحتاج تسجيل دخول عادة.");
+        if (YtDlp.ready() && !s.hosts.isEmpty()) {
+            sb.append("\n\nمحرك yt-dlp: ").append(engineOk ? "مستخرج موجود (" + ex + ")" : "لا يوجد مستخرج لهذا الموقع");
+        }
         AlertDialog.Builder b = new AlertDialog.Builder(this)
                 .setTitle(s.name)
                 .setMessage(sb.toString())

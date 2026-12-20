@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+    id 'com.chaquo.python'
+}
+android {
+    namespace 'com.zaid.vdl'
+    compileSdk 35
+    defaultConfig {
+        applicationId "com.zaid.vdl"
+        minSdk 24
+        targetSdk 35
+        versionCode 6
+        versionName "1.4.0"
+        ndk { abiFilters "arm64-v8a" }
+    }
+    signingConfigs {
+        release {
+            storeFile file("/tmp/app/keys/vdl.jks")
+            storePassword "vdlpass2026"
+            keyAlias "vdl"
+            keyPassword "vdlpass2026"
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    packagingOptions { jniLibs { useLegacyPackaging true } }
+}
+chaquopy {
+    defaultConfig {
+        version "3.11"
+        buildPython "/tmp/py311/bin/python3"
+        pip {
+            install "yt-dlp"
+            install "certifi"
+            install "brotli"
+        }
+    }
+}
