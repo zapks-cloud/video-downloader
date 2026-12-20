@@ -1,0 +1,374 @@
+package com.zaid.vdl;
+
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
+
+public class HomeTab extends BaseTab {
+
+    private EditText urlInput, multiInput;
+    private View singleBox, multiBox, clipBanner;
+    private TextView modeToggle, addBtn, addAllBtn, clipText, clipAdd;
+    private LinearLayout recentList;
+    private TextView recentEmpty, statActive, statLibrary, statSpace;
+    private boolean multi;
+    private String lastClip = "";
+    private final Handler h = new Handler(Looper.getMainLooper());
+
+    public HomeTab(MainActivity a) { super(a); }
+
+    @Override protected int layout() { return R.layout.view_home; }
+
+    @Override protected void bind(View v) {
+        urlInput = v.findViewById(R.id.urlInput);
+        multiInput = v.findViewById(R.id.multiInput);
+        singleBox = v.findViewById(R.id.singleBox);
+        multiBox = v.findViewById(R.id.multiBox);
+        clipBanner = v.findViewById(R.id.clipBanner);
+        clipText = v.findViewById(R.id.clipText);
+        clipAdd = v.findViewById(R.id.clipAdd);
+        modeToggle = v.findViewById(R.id.modeToggle);
+        addBtn = v.findViewById(R.id.addBtn);
+        addAllBtn = v.findViewById(R.id.addAllBtn);
+        recentList = v.findViewById(R.id.recentList);
+        recentEmpty = v.findViewById(R.id.recentEmpty);
+        statActive = v.findViewById(R.id.statActive);
+        statLibrary = v.findViewById(R.id.statLibrary);
+        statSpace = v.findViewById(R.id.statSpace);
+
+        v.findViewById(R.id.pasteBtn).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View view) { paste(); }
+        });
+        v.findViewById(R.id.clipClose).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View view) { clipBanner.setVisibility(View.GONE); }
+        });
+        clipAdd.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                if (!lastClip.isEmpty()) {
+                    urlInput.setText(lastClip);
+                    doResolve(lastClip);
+                }
+            }
+        });
+        modeToggle.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View view) { setMulti(!multi); }
+        });
+        addBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                String u = urlInput.getText().toString().trim();
+                if (u.isEmpty()) {
+                    toast("الصق رابطاً أولاً");
+                    return;
+                }
+                doResolve(u);
+            }
+        });
+        addAllBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View view) { addMany(); }
+        });
+        v.findViewById(R.id.seeAll).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View view) { act.openDownloads(); }
+        });
+    }
+
+    private void setMulti(boolean on) {
+        multi = on;
+        singleBox.setVisibility(on ? View.GONE : View.VISIBLE);
+        multiBox.setVisibility(on ? View.VISIBLE : View.GONE);
+        modeToggle.setText(on ? "رابط واحد" : "عدة روابط");
+    }
+
+    private void paste() {
+        try {
+            ClipboardManager cm = (ClipboardManager) act.getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm != null && cm.hasPrimaryClip()) {
+                ClipData cd = cm.getPrimaryClip();
+                if (cd != null && cd.getItemCount() > 0) {
+                    CharSequence t = cd.getItemAt(0).coerceToText(act);
+                    if (t != null) {
+                        String text = t.toString();
+                        if (multi) multiInput.setText(text);
+                        else urlInput.setText(LinkParser.firstUrl(text));
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
+    public void addFromShare(String text) {
+        String u = LinkParser.firstUrl(text);
+        if (!u.isEmpty()) {
+            urlInput.setText(u);
+            toast("أُضيف الرابط من المشاركة");
+            doResolve(u);
+        }
+    }
+
+    private void toast(String m) {
+        Toast.makeText(act, m, Toast.LENGTH_SHORT).show();
+    }
+
+    private void doResolve(final String url) {
+        toast("جارٍ تحليل الرابط…");
+        new Thread(new Runnable() {
+            @Override public void run() {
+                try {
+                    final Resolver.Preview p = Resolver.resolve(url);
+                    h.post(new Runnable() {
+                        @Override public void run() { showPreview(p); }
+                    });
+                } catch (final Exception e) {
+                    h.post(new Runnable() {
+                        @Override public void run() { showError(e); }
+                    });
+                }
+            }
+        }).start();
+    }
+
+    private void showError(Exception e) {
+        String msg = e.getMessage() == null ? "تعذّر تحليل الرابط" : e.getMessage();
+        new android.app.AlertDialog.Builder(act)
+                .setTitle("تعذّر تحليل الرابط")
+                .setMessage(msg)
+                .setPositiveButton("حسناً", null)
+                .show();
+    }
+
+    private void showPreview(final Resolver.Preview p) {
+        final Dialog d = new Dialog(act);
+        d.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        View v = act.getLayoutInflater().inflate(R.layout.dialog_preview, null);
+        d.setContentView(v);
+        Window w = d.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            w.setGravity(Gravity.BOTTOM);
+        }
+        ((TextView) v.findViewById(R.id.pvTitle)).setText(p.title);
+        TextView meta = v.findViewById(R.id.pvMeta);
+        StringBuilder sb = new StringBuilder();
+        if (p.duration > 0) sb.append(Utils.duration(p.duration)).append(" • ");
+        if (p.size > 0) sb.append(Utils.bytes(p.size)).append(" • ");
+        if (p.kind == LinkParser.PLATFORM) sb.append("منصة • ");
+        else if (p.hls) sb.append("بث HLS • ");
+        else sb.append("ملف مباشر • ");
+        sb.append(p.mime == null || p.mime.isEmpty() ? "فيديو" : p.mime.split(";")[0]);
+        meta.setText(sb.toString());
+
+        final ImageView thumb = v.findViewById(R.id.pvThumb);
+        if (p.thumb != null && !p.thumb.isEmpty()) {
+            new Thread(new Runnable() {
+                @Override public void run() {
+                    try {
+                        HttpURLConnection c = (HttpURLConnection) new URL(p.thumb).openConnection();
+                        c.setConnectTimeout(10000);
+                        c.setRequestProperty("User-Agent", PlatformResolver.UA);
+                        InputStream in = c.getInputStream();
+                        final Bitmap bmp = BitmapFactory.decodeStream(in);
+                        in.close();
+                        c.disconnect();
+                        h.post(new Runnable() {
+                            @Override public void run() { if (bmp != null) thumb.setImageBitmap(bmp); }
+                        });
+                    } catch (Exception ignored) {
+                    }
+                }
+            }).start();
+        }
+
+        LinearLayout qs = v.findViewById(R.id.pvQualities);
+        final int[] selected = {0};
+        final List<TextView> chips = new ArrayList<>();
+        for (int i = 0; i < p.qualities.size(); i++) {
+            final Resolver.Quality q = p.qualities.get(i);
+            final int idx = i;
+            TextView chip = new TextView(act);
+            String label = q.label;
+            if (q.size > 0) label += " • " + Utils.bytes(q.size);
+            chip.setText(label);
+            chip.setTextSize(13);
+            chip.setPadding(dp(14), dp(9), dp(14), dp(9));
+            chip.setBackgroundResource(R.drawable.bg_chip);
+            chip.setTextColor(act.getColor(R.color.text));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            lp.setMarginEnd(dp(8));
+            chip.setLayoutParams(lp);
+            chip.setSelected(i == 0);
+            chip.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View view) {
+                    selected[0] = idx;
+                    for (int k = 0; k < chips.size(); k++) chips.get(k).setSelected(k == idx);
+                }
+            });
+            chips.add(chip);
+            qs.addView(chip);
+        }
+        if (p.qualities.isEmpty()) {
+            TextView chip = new TextView(act);
+            chip.setText("الجودة الأصلية");
+            chip.setTextSize(13);
+            chip.setPadding(dp(14), dp(9), dp(14), dp(9));
+            chip.setBackgroundResource(R.drawable.bg_chip);
+            chip.setSelected(true);
+            qs.addView(chip);
+        }
+
+        v.findViewById(R.id.pvCancel).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View view) { d.dismiss(); }
+        });
+        v.findViewById(R.id.pvStart).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                DownloadItem it = new DownloadItem();
+                Resolver.Quality q = p.qualities.isEmpty() ? new Resolver.Quality("best", "الأفضل", 0, 0) : p.qualities.get(selected[0]);
+                it.title = p.title;
+                it.mime = p.mime;
+                it.quality = q.label;
+                it.src = p.kind == LinkParser.PLATFORM ? "platform" : (p.hls ? "hls" : "direct");
+                if (p.kind == LinkParser.PLATFORM) {
+                    it.url = PlatformResolver.downloadUrl(p.url, q.id);
+                } else {
+                    it.url = p.url;
+                }
+                if (p.kind == LinkParser.HLS || p.hls) it.quality = q.height > 0 ? q.height + "p" : Prefs.quality();
+                if (q.label.contains("صوت")) it.audio = 1;
+                if (q.size > 0) it.total = q.size;
+                DownloadManagerX.get().enqueue(it);
+                d.dismiss();
+                toast("بدأ التحميل");
+                act.openDownloads();
+            }
+        });
+        d.show();
+    }
+
+    private int dp(int v) {
+        return (int) (v * act.getResources().getDisplayMetrics().density);
+    }
+
+    private void addMany() {
+        final List<String> urls = LinkParser.extract(multiInput.getText().toString());
+        if (urls.isEmpty()) {
+            toast("لم يُعثر على روابط في النص");
+            return;
+        }
+        toast("جارٍ تحليل " + urls.size() + " روابط…");
+        new Thread(new Runnable() {
+            @Override public void run() {
+                int ok = 0;
+                int fail = 0;
+                for (String u : urls) {
+                    try {
+                        Resolver.Preview p = Resolver.resolve(u);
+                        DownloadItem it = new DownloadItem();
+                        it.title = p.title;
+                        it.mime = p.mime;
+                        it.src = p.kind == LinkParser.PLATFORM ? "platform" : (p.hls ? "hls" : "direct");
+                        it.quality = Prefs.quality();
+                        if (p.kind == LinkParser.PLATFORM) {
+                            Resolver.Quality best = p.qualities.isEmpty() ? null : p.qualities.get(0);
+                            it.url = PlatformResolver.downloadUrl(p.url, best == null ? "best" : best.id);
+                            it.quality = best == null ? "الأفضل" : best.label;
+                            if (best != null && best.size > 0) it.total = best.size;
+                        } else {
+                            it.url = p.url;
+                            if (p.size > 0) it.total = p.size;
+                        }
+                        DownloadManagerX.get().enqueue(it);
+                        ok++;
+                    } catch (Exception e) {
+                        fail++;
+                    }
+                }
+                final int okf = ok;
+                final int failf = fail;
+                h.post(new Runnable() {
+                    @Override public void run() {
+                        multiInput.setText("");
+                        toast("أُضيف " + okf + " رابطاً" + (failf > 0 ? " • فشل " + failf : ""));
+                        act.openDownloads();
+                    }
+                });
+            }
+        }).start();
+    }
+
+    @Override public void refresh() {
+        int active = Db.get().count(DownloadItem.QUEUED, DownloadItem.RUNNING, DownloadItem.PAUSED, DownloadItem.WAITING_WIFI);
+        int lib = Db.get().count(DownloadItem.DONE);
+        statActive.setText(String.valueOf(active));
+        statLibrary.setText(String.valueOf(lib));
+        statSpace.setText(Utils.bytes(Db.get().sumDone()));
+
+        List<DownloadItem> recent = Db.get().recent(3);
+        recentList.removeAllViews();
+        recentEmpty.setVisibility(recent.isEmpty() ? View.VISIBLE : View.GONE);
+        for (final DownloadItem it : recent) {
+            View row = act.getLayoutInflater().inflate(R.layout.item_download, recentList, false);
+            ((TextView) row.findViewById(R.id.dTitle)).setText(it.title);
+            ((TextView) row.findViewById(R.id.dStatus)).setText(it.statusText(DownloadManagerX.get().speed(it.id)));
+            ((android.widget.ProgressBar) row.findViewById(R.id.dProgress)).setProgress(it.percent());
+            ImageView icon = row.findViewById(R.id.dIcon);
+            icon.setImageResource(it.audio == 1 ? R.drawable.ic_music : R.drawable.ic_movie);
+            ImageView action = row.findViewById(R.id.dAction);
+            action.setVisibility(View.GONE);
+            row.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    if (it.status == DownloadItem.DONE) {
+                        List<DownloadItem> one = new ArrayList<>();
+                        one.add(it);
+                        act.openPlayer(one, 0);
+                    } else {
+                        act.openDownloads();
+                    }
+                }
+            });
+            recentList.addView(row);
+        }
+        checkClipboard();
+    }
+
+    private void checkClipboard() {
+        try {
+            ClipboardManager cm = (ClipboardManager) act.getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm == null || !cm.hasPrimaryClip()) return;
+            ClipData cd = cm.getPrimaryClip();
+            if (cd == null || cd.getItemCount() == 0) return;
+            CharSequence t = cd.getItemAt(0).coerceToText(act);
+            if (t == null) return;
+            String u = LinkParser.firstUrl(t.toString());
+            if (!u.isEmpty() && !u.equals(lastClip)) {
+                lastClip = u;
+                clipText.setText("تم العثور على رابط، هل تريد تحميله؟");
+                clipBanner.setVisibility(View.VISIBLE);
+            }
+        } catch (Exception ignored) {
+        }
+    }
+}

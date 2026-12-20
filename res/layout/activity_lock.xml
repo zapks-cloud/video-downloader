@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:layoutDirection="rtl" android:orientation="vertical" android:background="@color/bg"
+    android:gravity="center" android:padding="24dp">
+    <ImageView android:layout_width="72dp" android:layout_height="72dp" android:src="@drawable/ic_logo"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+        android:text="التطبيق مقفل" android:textColor="@color/text" android:textSize="18sp" android:textStyle="bold"/>
+    <TextView android:id="@+id/lockMsg" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" android:text="أدخل رمز PIN للمتابعة" android:textColor="@color/text_dim" android:textSize="13sp"/>
+    <LinearLayout android:id="@+id/dots" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginTop="22dp"/>
+    <GridLayout android:id="@+id/keys" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="26dp" android:columnCount="3" android:rowCount="4"/>
+    <TextView android:id="@+id/lockBio" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="20dp" android:text="استخدم البصمة" android:textColor="@color/accent" android:textSize="14sp"
+        android:padding="10dp"/>
+</LinearLayout>

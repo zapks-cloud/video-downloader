@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">محمّل الفيديوهات</string>
+    <string name="tab_home">الرئيسية</string>
+    <string name="tab_downloads">التحميلات</string>
+    <string name="tab_library">المكتبة</string>
+    <string name="tab_settings">الإعدادات</string>
+</resources>

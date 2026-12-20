@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:layoutDirection="rtl" android:orientation="vertical" android:background="@color/bg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="المكتبة" android:textColor="@color/text" android:textSize="22sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/libInfo" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/text_dim" android:textSize="12sp" android:text=""/>
+        </LinearLayout>
+        <TextView android:id="@+id/libSort" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="الأحدث" android:textColor="@color/accent" android:textSize="13sp" android:padding="8dp"/>
+        <ImageView android:id="@+id/libSelect" android:layout_width="40dp" android:layout_height="40dp"
+            android:src="@drawable/ic_more" android:tint="@color/text_dim" android:padding="9dp"/>
+    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="46dp"
+        android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:background="@drawable/bg_input">
+        <EditText android:id="@+id/libSearch" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:background="@null" android:hint="ابحث في المكتبة" android:textColorHint="@color/text_dim"
+            android:textColor="@color/text" android:textSize="14sp" android:paddingStart="14dp" android:paddingEnd="44dp"
+            android:inputType="text" android:maxLines="1" android:gravity="center_vertical"/>
+        <ImageView android:layout_width="20dp" android:layout_height="20dp" android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="14dp" android:src="@drawable/ic_search" android:tint="@color/text_dim"/>
+    </FrameLayout>
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:scrollbars="none" android:layout_marginTop="12dp" android:paddingStart="16dp" android:paddingEnd="16dp">
+        <LinearLayout android:id="@+id/libChips" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal"/>
+    </HorizontalScrollView>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <GridView android:id="@+id/libGrid" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:numColumns="2" android:horizontalSpacing="10dp" android:verticalSpacing="10dp"
+            android:padding="16dp" android:clipToPadding="false" android:scrollbars="none"/>
+        <TextView android:id="@+id/libEmpty" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="المكتبة فارغة. حمّل فيديو ليظهر هنا." android:textColor="@color/text_dim"
+            android:textSize="14sp" android:gravity="center" android:padding="40dp" android:visibility="gone"/>
+    </FrameLayout>
+    <LinearLayout android:id="@+id/selBar" android:layout_width="match_parent" android:layout_height="56dp"
+        android:orientation="horizontal" android:gravity="center_vertical" android:background="@color/surface"
+        android:visibility="gone" android:paddingStart="16dp" android:paddingEnd="16dp">
+        <TextView android:id="@+id/selCount" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="0 محدد" android:textColor="@color/text" android:textSize="14sp"/>
+        <ImageView android:id="@+id/selShare" android:layout_width="40dp" android:layout_height="40dp"
+            android:src="@drawable/ic_share" android:tint="@color/text_dim" android:padding="9dp"/>
+        <ImageView android:id="@+id/selExport" android:layout_width="40dp" android:layout_height="40dp"
+            android:src="@drawable/ic_download" android:tint="@color/text_dim" android:padding="9dp"/>
+        <ImageView android:id="@+id/selDelete" android:layout_width="40dp" android:layout_height="40dp"
+            android:src="@drawable/ic_delete" android:tint="@color/error" android:padding="9dp"/>
+        <ImageView android:id="@+id/selClose" android:layout_width="40dp" android:layout_height="40dp"
+        android:src="@drawable/ic_close" android:tint="@color/text_dim" android:padding="10dp"/>
+    </LinearLayout>
+</LinearLayout>
