@@ -21,4 +21,5 @@
     <color name="accent2_soft">#1F4C8DFF</color>
     <color name="ring_track">#E1E5EF</color>
     <color name="poster_scrim">#B3000000</color>
+    <color name="error_soft">#1FDC2626</color>
 </resources>

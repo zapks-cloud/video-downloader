@@ -43,6 +43,7 @@ public class MainActivity extends Activity {
         tabs[1] = new DownloadsTab(this);
         tabs[2] = new LibraryTab(this);
         tabs[3] = new SettingsTab(this);
+        for (BaseTab t : tabs) t.attach();
 
         buildNav();
         select(0);

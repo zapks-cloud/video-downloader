@@ -11,7 +11,7 @@ rm -rf $B && mkdir -p $B/gen $B/classes $B/dex
 cd $P
 $BT/aapt2 compile --dir res -o $B/res.zip
 $BT/aapt2 link -o $B/base.apk -I $ANDROID_JAR --manifest AndroidManifest.xml -R $B/res.zip \
-  --java $B/gen --auto-add-overlay --min-sdk-version 24 --target-sdk-version 35 \
+  -A assets --java $B/gen --auto-add-overlay --min-sdk-version 24 --target-sdk-version 35 \
   --version-code 1 --version-name 1.0.0
 find src $B/gen -name "*.java" > $B/sources.txt
 javac -encoding UTF-8 -source 8 -target 8 -nowarn -bootclasspath $ANDROID_JAR -cp $ANDROID_JAR \

@@ -1,0 +1,2392 @@
+{
+ "version": 1,
+ "statusLabels": {
+  "direct": "يعمل عادة",
+  "sometimes": "حسب الصفحة",
+  "unsupported": "غير مدعوم",
+  "drm": "محمي DRM"
+ },
+ "categories": [
+  {
+   "name": "التواصل الاجتماعي والفيديو القصير",
+   "sites": [
+    {
+     "name": "فيسبوك",
+     "hosts": [
+      "facebook.com",
+      "fb.watch",
+      "fb.com"
+     ],
+     "status": "sometimes",
+     "login": true,
+     "note": "الفيديوهات العامة تُستخرج من صفحتها؛ الخاص يحتاج تسجيل دخول.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ],
+     "loginUrl": "https://m.facebook.com"
+    },
+    {
+     "name": "انستغرام",
+     "hosts": [
+      "instagram.com",
+      "instagr.am"
+     ],
+     "status": "sometimes",
+     "login": true,
+     "note": "blob مع تسجيل دخول غالباً؛ نحاول ولا نعد بالنجاح.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ],
+     "loginUrl": "https://www.instagram.com/accounts/login/"
+    },
+    {
+     "name": "تيك توك",
+     "hosts": [
+      "tiktok.com",
+      "vt.tiktok.com",
+      "vm.tiktok.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "بعض الفيديوهات العامة تُظهر mp4 في الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "تويتر / X",
+     "hosts": [
+      "twitter.com",
+      "x.com",
+      "t.co"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "بعض المقاطع تُظهر m3u8 أو mp4.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "سناب شات",
+     "hosts": [
+      "snapchat.com"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "blob مشفّر بلا رابط قابل للتنزيل.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "بنترست",
+     "hosts": [
+      "pinterest.com",
+      "pin.it"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "بعض المقاطع تُظهر mp4.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "ريديت",
+     "hosts": [
+      "reddit.com",
+      "redd.it",
+      "v.redd.it"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "v.redd.it يعطي الصوت والفيديو منفصلين أحياناً.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "لينكد إن",
+     "hosts": [
+      "linkedin.com",
+      "lnkd.in"
+     ],
+     "status": "unsupported",
+     "login": true,
+     "note": "تسجيل دخول + blob.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Threads",
+     "hosts": [
+      "threads.net"
+     ],
+     "status": "unsupported",
+     "login": true,
+     "note": "blob مع تسجيل دخول.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Tumblr",
+     "hosts": [
+      "tumblr.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "بعض المنشورات mp4 مباشر.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "VK",
+     "hosts": [
+      "vk.com",
+      "vkvideo.ru"
+     ],
+     "status": "sometimes",
+     "login": true,
+     "note": "العام قد يعمل، الخاص يحتاج دخول.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "OK.ru",
+     "hosts": [
+      "ok.ru",
+      "odnoklassniki.ru"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "بعض الفيديوهات العامة مباشرة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Likee",
+     "hosts": [
+      "likee.video",
+      "likee.com"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "روابط موقّعة قصيرة العمر.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Kwai",
+     "hosts": [
+      "kwai.com",
+      "kwai-video.com"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "تطبيق فقط.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Triller",
+     "hosts": [
+      "triller.co"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "روابط موقّعة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Bilibili",
+     "hosts": [
+      "bilibili.com",
+      "b23.tv"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "DASH/mpd غير مدعوم.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Weibo",
+     "hosts": [
+      "weibo.com",
+      "weibo.cn"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "تسجيل دخول وروابط موقّعة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Douyin",
+     "hosts": [
+      "douyin.com",
+      "iesdouyin.com"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "روابط مشفّرة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "تيليجرام (قنوات عامة)",
+     "hosts": [
+      "t.me",
+      "telegram.me"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "معاينات t.me قد تُظهر mp4.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "SnackVideo",
+     "hosts": [
+      "snackvideo.com"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "تطبيق فقط.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Moj / Josh / Chingari",
+     "hosts": [
+      "mojapp.in",
+      "joshapp.in",
+      "chingari.io"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "روابط مشفّرة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Rumble",
+     "hosts": [
+      "rumble.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Gab",
+     "hosts": [
+      "gab.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Truth Social",
+     "hosts": [
+      "truthsocial.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "منصات الفيديو العامة",
+   "sites": [
+    {
+     "name": "يوتيوب",
+     "hosts": [
+      "youtube.com",
+      "youtu.be",
+      "youtube-nocookie.com",
+      "m.youtube.com"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "روابط موقّعة بمفتاح تشغيل ويُفكّ تشفيرها بسكربت المشغّل؛ لا نعد بالنجاح.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "يوتيوب ميوزك",
+     "hosts": [
+      "music.youtube.com"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "نفس قيود يوتيوب.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Vimeo",
+     "hosts": [
+      "vimeo.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "كثير من الصفحات تُظهر mp4.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Dailymotion",
+     "hosts": [
+      "dailymotion.com",
+      "dai.ly"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "m3u8 أو mp4.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Twitch",
+     "hosts": [
+      "twitch.tv"
+     ],
+     "status": "unsupported",
+     "login": true,
+     "note": "HLS موقّع + تسجيل دخول.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Kick",
+     "hosts": [
+      "kick.com"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "HLS محمي.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Odysee",
+     "hosts": [
+      "odysee.com",
+      "lbry.tv"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "غالباً m3u8.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "BitChute",
+     "hosts": [
+      "bitchute.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "PeerTube",
+     "hosts": [
+      "framatube.org",
+      "peertube.tv"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "m3u8 أو mp4.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Streamable",
+     "hosts": [
+      "streamable.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "غالباً mp4.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Imgur",
+     "hosts": [
+      "imgur.com",
+      "i.imgur.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "مقاطع imgur غالباً mp4.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Giphy",
+     "hosts": [
+      "giphy.com",
+      "media.giphy.com"
+     ],
+     "status": "direct",
+     "login": false,
+     "note": "mp4 مباشر.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Tenor",
+     "hosts": [
+      "tenor.com",
+      "media.tenor.com"
+     ],
+     "status": "direct",
+     "login": false,
+     "note": "mp4 مباشر.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "9GAG",
+     "hosts": [
+      "9gag.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Vidyard",
+     "hosts": [
+      "vidyard.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "غالباً HLS.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Wistia",
+     "hosts": [
+      "wistia.com",
+      "wi.st"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "غالباً HLS/mp4.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Brightcove",
+     "hosts": [
+      "brightcove.net",
+      "brightcove.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "غالباً HLS.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "JW Player",
+     "hosts": [
+      "jwplayer.com",
+      "jwpcdn.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "غالباً HLS.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Loom",
+     "hosts": [
+      "loom.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "غالباً mp4.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Veoh",
+     "hosts": [
+      "veoh.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Metacafe",
+     "hosts": [
+      "metacafe.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Archive.org",
+     "hosts": [
+      "archive.org"
+     ],
+     "status": "direct",
+     "login": false,
+     "note": "ملفات مباشرة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "الصوتيات والبودكاست",
+   "sites": [
+    {
+     "name": "SoundCloud",
+     "hosts": [
+      "soundcloud.com",
+      "snd.sc"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "HLS موقّع.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Spotify",
+     "hosts": [
+      "spotify.com",
+      "open.spotify.com"
+     ],
+     "status": "drm",
+     "login": false,
+     "note": "محمي بـDRM.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Mixcloud",
+     "hosts": [
+      "mixcloud.com"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "HLS موقّع.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Bandcamp",
+     "hosts": [
+      "bandcamp.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "مقاطع المعاينة mp3.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Audiomack",
+     "hosts": [
+      "audiomack.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "قد تُظهر mp3.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Anghami",
+     "hosts": [
+      "anghami.com"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "محمي ويحتاج حساباً.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Deezer",
+     "hosts": [
+      "deezer.com"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "معاينات محمية.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Apple Podcasts",
+     "hosts": [
+      "podcasts.apple.com",
+      "itunes.apple.com"
+     ],
+     "status": "direct",
+     "login": false,
+     "note": "mp3 في التغذية.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Podbean",
+     "hosts": [
+      "podbean.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "غالباً mp3.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Castbox",
+     "hosts": [
+      "castbox.fm"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Spreaker",
+     "hosts": [
+      "spreaker.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "المواقع العربية",
+   "sites": [
+    {
+     "name": "MBC / Shahid",
+     "hosts": [
+      "shahid.mbc.net",
+      "mbc.net",
+      "shahid.net"
+     ],
+     "status": "drm",
+     "login": true,
+     "note": "المجاني قد يمرّ عبر HLS، والباقي DRM.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "الجزيرة",
+     "hosts": [
+      "aljazeera.net",
+      "aljazeera.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "غالباً m3u8.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "العربية",
+     "hosts": [
+      "alarabiya.net"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "غالباً m3u8.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "سكاي نيوز عربية",
+     "hosts": [
+      "skynewsarabia.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "غالباً m3u8.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "BBC عربي",
+     "hosts": [
+      "bbc.com",
+      "bbc.co.uk"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "mp4 أو m3u8.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "فرانس 24 عربي",
+     "hosts": [
+      "france24.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "غالباً m3u8.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "DW عربي",
+     "hosts": [
+      "dw.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "قد تُظهر mp4.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "RT عربي",
+     "hosts": [
+      "rt.com",
+      "arabic.rt.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "قد تُظهر mp4.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "رويا",
+     "hosts": [
+      "roya.tv"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "روتانا",
+     "hosts": [
+      "rotana.net"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "قنوات القرآن والسعودية",
+     "hosts": [
+      "qurantv.sa",
+      "sauditv.sa",
+      "sbc.sa"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "بث مباشر غالباً m3u8.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Awaan",
+     "hosts": [
+      "awaan.ae"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Watch It",
+     "hosts": [
+      "watchit.com",
+      "watchit.ae"
+     ],
+     "status": "sometimes",
+     "login": true,
+     "note": "قد يحتاج تسجيل دخول.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Tuba",
+     "hosts": [
+      "tuba.tv"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Elcinema",
+     "hosts": [
+      "elcinema.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "مقاطع ترويجية.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "التعليم والمحاضرات",
+   "sites": [
+    {
+     "name": "TED / TEDx",
+     "hosts": [
+      "ted.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "غالباً mp4.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Khan Academy",
+     "hosts": [
+      "khanacademy.org"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "غالباً HLS.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Coursera",
+     "hosts": [
+      "coursera.org"
+     ],
+     "status": "sometimes",
+     "login": true,
+     "note": "المجاني فقط وقد يحتاج دخولاً.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "edX",
+     "hosts": [
+      "edx.org"
+     ],
+     "status": "sometimes",
+     "login": true,
+     "note": "قد يحتاج تسجيل دخول.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Udemy",
+     "hosts": [
+      "udemy.com"
+     ],
+     "status": "sometimes",
+     "login": true,
+     "note": "المقاطع التجريبية فقط.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Skillshare",
+     "hosts": [
+      "skillshare.com"
+     ],
+     "status": "unsupported",
+     "login": true,
+     "note": "حساب مدفوع.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Udacity",
+     "hosts": [
+      "udacity.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "MIT OpenCourseWare",
+     "hosts": [
+      "ocw.mit.edu"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "غالباً mp4.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Stanford Online",
+     "hosts": [
+      "online.stanford.edu"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Academic Earth",
+     "hosts": [
+      "academicearth.org"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "TED-Ed",
+     "hosts": [
+      "ed.ted.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "غالباً mp4.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "إدراك",
+     "hosts": [
+      "edraak.org"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "غالباً mp4/HLS.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "رواق",
+     "hosts": [
+      "rwaq.org"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "مدرستي",
+     "hosts": [
+      "madrasati.sa",
+      "ien.edu.sa"
+     ],
+     "status": "sometimes",
+     "login": true,
+     "note": "قد يحتاج تسجيل دخول.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Noon Academy",
+     "hosts": [
+      "noonacademy.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "الأخبار والرياضة",
+   "sites": [
+    {
+     "name": "CNN",
+     "hosts": [
+      "cnn.com",
+      "cnnarabic.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "mp4 أو m3u8.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "BBC",
+     "hosts": [
+      "bbc.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "قد تُظهر mp4.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Reuters",
+     "hosts": [
+      "reuters.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Associated Press",
+     "hosts": [
+      "apnews.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Bloomberg",
+     "hosts": [
+      "bloomberg.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Fox News",
+     "hosts": [
+      "foxnews.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "NBC / ABC / CBS",
+     "hosts": [
+      "nbcnews.com",
+      "abcnews.go.com",
+      "cbsnews.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "The Guardian",
+     "hosts": [
+      "theguardian.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Washington Post",
+     "hosts": [
+      "washingtonpost.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "New York Times",
+     "hosts": [
+      "nytimes.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "beIN Sports",
+     "hosts": [
+      "beinsports.com",
+      "beinsports.net"
+     ],
+     "status": "drm",
+     "login": true,
+     "note": "DRM + اشتراك.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "ESPN",
+     "hosts": [
+      "espn.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Sky Sports",
+     "hosts": [
+      "skysports.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "UFC",
+     "hosts": [
+      "ufc.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "FIFA / UEFA",
+     "hosts": [
+      "fifa.com",
+      "uefa.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "مقاطع رسمية.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "NBA / NFL",
+     "hosts": [
+      "nba.com",
+      "nfl.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "رفع الملفات",
+   "sites": [
+    {
+     "name": "Pixeldrain",
+     "hosts": [
+      "pixeldrain.com"
+     ],
+     "status": "direct",
+     "login": false,
+     "note": "/u/ID يتحول إلى /api/file/ID، و/l/ID قوائم تُقرأ من /api/list/ID وتُضاف ملفاً ملفاً بالاسم والحجم. يدعم الاستئناف (Range). عند بلوغ حد النقل تظهر رسالة عربية مع «إعادة المحاولة لاحقاً».",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Catbox",
+     "hosts": [
+      "catbox.moe",
+      "files.catbox.moe"
+     ],
+     "status": "direct",
+     "login": false,
+     "note": "ملفات مباشرة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Litterbox",
+     "hosts": [
+      "litterbox.catbox.moe"
+     ],
+     "status": "direct",
+     "login": false,
+     "note": "ملفات مباشرة مؤقتة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Gofile",
+     "hosts": [
+      "gofile.io"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "يحتاج رمز وصول من الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Krakenfiles",
+     "hosts": [
+      "krakenfiles.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Buzzheavier",
+     "hosts": [
+      "buzzheavier.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Workupload",
+     "hosts": [
+      "workupload.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Sendspace",
+     "hosts": [
+      "sendspace.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Send.cm",
+     "hosts": [
+      "send.cm"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "File.io",
+     "hosts": [
+      "file.io"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "رابط لمرة واحدة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Bashupload",
+     "hosts": [
+      "bashupload.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "1fichier",
+     "hosts": [
+      "1fichier.com"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "انتظار وحساب مدفوع.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Rapidgator",
+     "hosts": [
+      "rapidgator.net"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "حساب مدفوع.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Uptobox",
+     "hosts": [
+      "uptobox.com"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "حساب مدفوع.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Zippyshare",
+     "hosts": [
+      "zippyshare.com"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "أُغلق الموقع.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Anonfiles / Bayfiles",
+     "hosts": [
+      "anonfiles.com",
+      "bayfiles.com"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "أُغلق الموقع.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Streamtape",
+     "hosts": [
+      "streamtape.com"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "روابط موقّعة ومشوّشة، لا تُستخرج من الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Doodstream",
+     "hosts": [
+      "doodstream.com",
+      "dood.watch",
+      "dood.so"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "يُشغّل عبر سكربت مشفّر.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Mixdrop",
+     "hosts": [
+      "mixdrop.co",
+      "mixdrop.to"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "روابط مشفّرة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Filemoon",
+     "hosts": [
+      "filemoon.sx",
+      "filemoon.to"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "روابط مشفّرة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Vidoza",
+     "hosts": [
+      "vidoza.net"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "قد تُظهر mp4 في الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Terabox",
+     "hosts": [
+      "terabox.com",
+      "1024tera.com"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "يحتاج تطبيقاً/حساباً وروابط مشفّرة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Files.fm",
+     "hosts": [
+      "files.fm"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب صلاحية المشاركة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "تخزين وروابط مباشرة",
+   "sites": [
+    {
+     "name": "ملفات مباشرة",
+     "hosts": [
+      "mp4",
+      "webm",
+      "mkv",
+      "avi",
+      "mov",
+      "flv",
+      "3gp",
+      "m4v",
+      "ts",
+      "mp3",
+      "m4a"
+     ],
+     "status": "direct",
+     "login": false,
+     "note": "روابط بامتداد ملف تُنزّل مباشرة مع الاستئناف.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "بث HLS",
+     "hosts": [
+      "m3u8"
+     ],
+     "status": "direct",
+     "login": false,
+     "note": "قوائم m3u8 تُنزّل بمقاطعها وتُدمج.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Google Drive",
+     "hosts": [
+      "drive.google.com",
+      "docs.google.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "الملفات المشاركة علناً.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Dropbox",
+     "hosts": [
+      "dropbox.com",
+      "dl.dropboxusercontent.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "استخدم dl=1.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "OneDrive",
+     "hosts": [
+      "1drv.ms",
+      "onedrive.live.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب المشاركة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "MediaFire",
+     "hosts": [
+      "mediafire.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب الصفحة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Mega",
+     "hosts": [
+      "mega.nz",
+      "mega.co.nz"
+     ],
+     "status": "unsupported",
+     "login": false,
+     "note": "مشفّر من الطرفين.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Yandex Disk",
+     "hosts": [
+      "disk.yandex.com",
+      "disk.yandex.ru"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب المشاركة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "pCloud",
+     "hosts": [
+      "pcloud.com",
+      "e.pcloud.link"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "حسب المشاركة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "WeTransfer",
+     "hosts": [
+      "we-transfer.com",
+      "wetransfer.com"
+     ],
+     "status": "sometimes",
+     "login": false,
+     "note": "روابط مؤقتة.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "الترفيه والبث (محمي)",
+   "sites": [
+    {
+     "name": "Netflix",
+     "hosts": [
+      "netflix.com"
+     ],
+     "status": "drm",
+     "login": false,
+     "note": "DRM.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Disney+",
+     "hosts": [
+      "disneyplus.com",
+      "disney.com"
+     ],
+     "status": "drm",
+     "login": false,
+     "note": "DRM.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Prime Video",
+     "hosts": [
+      "primevideo.com",
+      "amazon.com"
+     ],
+     "status": "drm",
+     "login": false,
+     "note": "DRM.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "HBO Max",
+     "hosts": [
+      "max.com",
+      "hbomax.com"
+     ],
+     "status": "drm",
+     "login": false,
+     "note": "DRM.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    },
+    {
+     "name": "Apple TV+",
+     "hosts": [
+      "tv.apple.com"
+     ],
+     "status": "drm",
+     "login": false,
+     "note": "DRM.",
+     "qualities": [
+      "أفضل جودة",
+      "1080p",
+      "720p",
+      "480p",
+      "صوت فقط"
+     ]
+    }
+   ]
+  }
+ ]
+}

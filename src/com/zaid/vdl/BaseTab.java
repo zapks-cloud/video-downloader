@@ -13,8 +13,14 @@ public abstract class BaseTab {
         inf = LayoutInflater.from(a);
         root = inf.inflate(layout(), null);
         root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        bind(root);
     }
+
+    /**
+     * يُستدعى بعد إنشاء الكائن وانتهاء تهيئة حقوله.
+     * لا نستدعي bind() من الباني لأن باني الأب يعمل قبل تهيئة حقول الابن،
+     * فتصبح القوائم الفارغة null وقت setAdapter (NPE عند الإقلاع).
+     */
+    public void attach() { bind(root); }
 
     protected abstract int layout();
     protected abstract void bind(View v);

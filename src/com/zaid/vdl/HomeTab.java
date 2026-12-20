@@ -144,7 +144,74 @@ public class HomeTab extends BaseTab {
         Toast.makeText(act, m, Toast.LENGTH_SHORT).show();
     }
 
-    private void doResolve(final String url) {
+    private void pixeldrainList(final String listUrl) {
+        toast("جارٍ قراءة قائمة Pixeldrain…");
+        new Thread(new Runnable() {
+            @Override public void run() {
+                try {
+                    final List<DownloadItem> items = Pixeldrain.expandList(listUrl);
+                    h.post(new Runnable() {
+                        @Override public void run() { showPdList(items); }
+                    });
+                } catch (final Exception e) {
+                    h.post(new Runnable() {
+                        @Override public void run() {
+                            new android.app.AlertDialog.Builder(act)
+                                    .setTitle("Pixeldrain")
+                                    .setMessage(e.getMessage() == null ? "تعذّر قراءة القائمة" : e.getMessage())
+                                    .setPositiveButton("حسناً", null)
+                                    .setNegativeButton("إعادة المحاولة لاحقاً", null)
+                                    .show();
+                        }
+                    });
+                }
+            }
+        }).start();
+    }
+
+    private void showPdList(final List<DownloadItem> items) {
+        if (items.isEmpty()) {
+            toast("القائمة فارغة");
+            return;
+        }
+        StringBuilder sb = new StringBuilder();
+        long total = 0;
+        int shown = 0;
+        for (DownloadItem it : items) {
+            if (shown++ < 12) {
+                sb.append("• ").append(it.title);
+                if (it.total > 0) sb.append(" — ").append(Utils.bytes(it.total));
+                sb.append("\n");
+            }
+            total += it.total;
+        }
+        if (items.size() > 12) sb.append("… و").append(items.size() - 12).append(" ملفاً آخر");
+        new android.app.AlertDialog.Builder(act)
+                .setTitle(items.size() + " ملف • " + Utils.bytes(total))
+                .setMessage(sb.toString())
+                .setPositiveButton("أضف الكل", new android.content.DialogInterface.OnClickListener() {
+                    @Override public void onClick(android.content.DialogInterface d, int w) {
+                        for (DownloadItem it : items) DownloadManagerX.get().enqueue(it);
+                        act.openDownloads();
+                    }
+                })
+                .setNegativeButton("إلغاء", null)
+                .show();
+    }
+
+    private void showDrm() {
+        new android.app.AlertDialog.Builder(act)
+                .setTitle("محتوى محمي")
+                .setMessage("هذا المحتوى محمي بـDRM (مثل Netflix وDisney+ وPrime Video)، ولا يمكن تنزيله. لا أعد بشيء لا أستطيعه.")
+                .setPositiveButton("حسناً", null)
+                .show();
+    }
+
+    private void doResolve(String rawUrl) {
+        final String url = Pixeldrain.isPixeldrain(rawUrl) && !Pixeldrain.isList(rawUrl)
+                ? Pixeldrain.directUrl(rawUrl) : rawUrl;
+        if (SiteConfig.DRM.equals(SiteConfig.statusOf(url))) { showDrm(); return; }
+        if (Pixeldrain.isList(url)) { pixeldrainList(url); return; }
         toast("جارٍ تحليل الرابط…");
         new Thread(new Runnable() {
             @Override public void run() {
@@ -402,6 +469,13 @@ public class HomeTab extends BaseTab {
                 int fail = 0;
                 for (String u : urls) {
                     try {
+                        if (Pixeldrain.isList(u)) {
+                            List<DownloadItem> list = Pixeldrain.expandList(u);
+                            for (DownloadItem li : list) { DownloadManagerX.get().enqueue(li); ok++; }
+                            continue;
+                        }
+                        if (Pixeldrain.isPixeldrain(u)) u = Pixeldrain.directUrl(u);
+                        if (SiteConfig.DRM.equals(SiteConfig.statusOf(u))) { fail++; continue; }
                         Resolver.Preview p = Resolver.resolve(u);
                         DownloadItem it = new DownloadItem();
                         it.title = p.title;

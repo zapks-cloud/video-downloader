@@ -358,6 +358,7 @@ public class DownloadManagerX {
     private String message(Exception e) {
         String m = e.getMessage();
         if (m == null || m.trim().isEmpty()) m = "تعذّر إكمال التحميل";
+        if (m.contains("HTTP 429")) return "بلغتَ حد النقل اليومي في Pixeldrain. أعد المحاولة لاحقاً.";
         if (m.contains("HTTP 403")) return "الرابط محمي (403) — غالباً انتهت صلاحية الرابط الموقّع. أعد الالتقاط من المتصفح ثم حمّل من جديد.";
         if (m.contains("HTTP 404")) return "الملف غير موجود (404) — قد يكون الرابط قديماً أو منتهي الصلاحية.";
         if (m.contains("ENOSPC")) return "المساحة غير كافية على الهاتف.";

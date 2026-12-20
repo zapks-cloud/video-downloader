@@ -70,7 +70,11 @@ public class WebExtractActivity extends Activity {
         title = findViewById(R.id.wTitle);
         list = findViewById(R.id.wList);
 
-        banner.setText(bannerFor(pageUrl));
+        if (SiteConfig.DRM.equals(SiteConfig.statusOf(pageUrl))) {
+            banner.setText("هذا المحتوى محمي (DRM) ولا يمكن تحميله.");
+        } else {
+            banner.setText(bannerFor(pageUrl));
+        }
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -107,6 +111,13 @@ public class WebExtractActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 web.evaluateJavascript(MediaCapture.JS_HOOK, null);
+                web.evaluateJavascript(
+                        "(function(){try{return !!(window.MediaSource && navigator.requestMediaKeySystemAccess);}catch(e){return false;}})()",
+                        new ValueCallback<String>() {
+                            @Override public void onReceiveValue(String v) {
+                                if ("true".equals(v)) banner.setText("هذا المحتوى محمي (DRM) ولا يمكن تحميله.");
+                            }
+                        });
                 scan(false);
             }
         });
