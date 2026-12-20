@@ -45,11 +45,15 @@ public class DownloadItem {
             case QUEUED: return "في الانتظار…";
             case RUNNING:
                 if (total > 0) {
-                    String s = Utils.bytes(done) + " من " + Utils.bytes(total);
-                    if (speed > 0) s += " • " + Utils.speed(speed);
+                    String line1 = Utils.bytes(done) + " من " + Utils.bytes(total);
+                    StringBuilder line2 = new StringBuilder();
+                    if (speed > 0) line2.append(Utils.speed(speed));
                     String e = Utils.eta(total - done, speed);
-                    if (!e.isEmpty()) s += " • " + e;
-                    return s;
+                    if (!e.isEmpty()) {
+                        if (line2.length() > 0) line2.append(" • ");
+                        line2.append(e);
+                    }
+                    return line2.length() == 0 ? line1 : line1 + "\n" + line2;
                 }
                 return Utils.bytes(done) + " • جارٍ التحميل…";
             case PAUSED: return "متوقف مؤقتاً • " + Utils.bytes(done) + (total > 0 ? " من " + Utils.bytes(total) : "");

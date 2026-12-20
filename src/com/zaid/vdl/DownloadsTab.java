@@ -68,10 +68,23 @@ public class DownloadsTab extends BaseTab {
             ((TextView) row.findViewById(R.id.dTitle)).setText(it.title);
             TextView status = row.findViewById(R.id.dStatus);
             status.setText(it.statusText(DownloadManagerX.get().speed(it.id)));
-            ProgressBar pb = row.findViewById(R.id.dProgress);
-            pb.setProgress(it.percent());
-            ImageView icon = row.findViewById(R.id.dIcon);
-            icon.setImageResource(it.audio == 1 ? R.drawable.ic_music : R.drawable.ic_movie);
+            RingView ring = row.findViewById(R.id.dRing);
+            ring.setPercent(it.percent());
+            ring.setState(it.status);
+            TextView pill = row.findViewById(R.id.dPill);
+            setPill(pill, it.status);
+            if (it.status == DownloadItem.FAILED) {
+                pill.setText("إعادة المحاولة");
+                pill.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        DownloadManagerX.get().retry(it.id);
+                        refresh();
+                    }
+                });
+            } else {
+                pill.setOnClickListener(null);
+            }
+
             final ImageView action = row.findViewById(R.id.dAction);
             switch (it.status) {
                 case DownloadItem.RUNNING:
@@ -85,8 +98,8 @@ public class DownloadsTab extends BaseTab {
                     action.setVisibility(View.VISIBLE);
                     break;
                 case DownloadItem.FAILED:
-                    action.setImageResource(R.drawable.ic_refresh);
-                    action.setVisibility(View.VISIBLE);
+                    // زر «إعادة المحاولة» في الشارة يقوم بالإجراء، فلا نكرّره
+                    action.setVisibility(View.GONE);
                     break;
                 case DownloadItem.DONE:
                     action.setImageResource(R.drawable.ic_play);
@@ -128,6 +141,31 @@ public class DownloadsTab extends BaseTab {
             });
             return row;
         }
+    }
+
+    private void setPill(TextView pill, int status) {
+        String label;
+        int bg;
+        int fg;
+        switch (status) {
+            case DownloadItem.DONE:
+                label = "مكتمل"; bg = R.color.success_soft; fg = R.color.success; break;
+            case DownloadItem.RUNNING:
+                label = "جارٍ"; bg = R.color.accent_soft; fg = R.color.accent; break;
+            case DownloadItem.QUEUED:
+                label = "بالانتظار"; bg = R.color.accent_soft; fg = R.color.accent; break;
+            case DownloadItem.PAUSED:
+                label = "متوقف"; bg = R.color.warn_soft; fg = R.color.warn; break;
+            case DownloadItem.WAITING_WIFI:
+                label = "شبكة"; bg = R.color.warn_soft; fg = R.color.warn; break;
+            case DownloadItem.FAILED:
+                label = "فشل"; bg = R.color.warn_soft; fg = R.color.error; break;
+            default:
+                label = "—"; bg = R.color.surface2; fg = R.color.text_dim;
+        }
+        pill.setText(label);
+        pill.setTextColor(act.getColor(fg));
+        pill.setBackgroundTintList(android.content.res.ColorStateList.valueOf(act.getColor(bg)));
     }
 
     private void confirmDelete(final DownloadItem it) {

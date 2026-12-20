@@ -89,6 +89,7 @@ public class HomeTab extends BaseTab {
         addAllBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View view) { addMany(); }
         });
+        buildPlatformChips(v);
         v.findViewById(R.id.openBrowser).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View view) {
                 String u = urlInput.getText().toString().trim();
@@ -294,6 +295,52 @@ public class HomeTab extends BaseTab {
         return (int) (v * act.getResources().getDisplayMetrics().density);
     }
 
+    private void buildPlatformChips(View root) {
+        LinearLayout box = root.findViewById(R.id.platformChips);
+        if (box == null) return;
+        String[][] defs = {
+                {"فيسبوك", "يعمل غالباً", "1", "الفيديوهات العامة تُستخرج تلقائياً من الصفحة. الفيديوهات الخاصة تحتاج تسجيل دخول داخل المتصفح."},
+                {"تيك توك", "حسب الصفحة", "2", "شغّل الفيديو داخل متصفح الالتقاط ثم اضغط «التقاط». الفيديوهات العامة تُستخرج عادة، والخاصة لا."},
+                {"انستغرام", "حسب الصفحة", "2", "بعض المنشورات تُعرض بعد تسجيل الدخول. سجّل الدخول داخل المتصفح ثم التقاط."},
+                {"يوتيوب", "غير مدعوم", "3", "لا ندعم تحميل يوتيوب: يحمي روابطه بتوقيعات ومفتاح تشغيل، والتنزيل يُرفض غالباً. التطبيق يعرض ما وجده فعلاً ولا يعد بالنجاح."},
+        };
+        for (int i = 0; i < defs.length; i++) {
+            final String[] d = defs[i];
+            LinearLayout chip = new LinearLayout(act);
+            chip.setOrientation(LinearLayout.HORIZONTAL);
+            chip.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            chip.setBackgroundResource(R.drawable.bg_pill_soft);
+            chip.setPadding(dp(10), dp(7), dp(10), dp(7));
+            View dot = new View(act);
+            LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(dp(7), dp(7));
+            dlp.setMarginEnd(dp(6));
+            dot.setLayoutParams(dlp);
+            dot.setBackgroundResource(R.drawable.bg_dot);
+            int color = d[2].equals("1") ? R.color.success : (d[2].equals("2") ? R.color.warn : R.color.error);
+            dot.setBackgroundTintList(android.content.res.ColorStateList.valueOf(act.getColor(color)));
+            TextView label = new TextView(act);
+            label.setText(d[0]);
+            label.setTextSize(11);
+            label.setTextColor(act.getColor(R.color.text));
+            chip.addView(dot);
+            chip.addView(label);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            lp.setMarginEnd(dp(6));
+            chip.setLayoutParams(lp);
+            chip.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    new android.app.AlertDialog.Builder(act)
+                            .setTitle(d[0] + " — " + d[1])
+                            .setMessage(d[3])
+                            .setPositiveButton("حسناً", null)
+                            .show();
+                }
+            });
+            box.addView(chip);
+        }
+    }
+
     private String clipboardUrl() {
         try {
             ClipboardManager cm = (ClipboardManager) act.getSystemService(Context.CLIPBOARD_SERVICE);
@@ -400,9 +447,23 @@ public class HomeTab extends BaseTab {
             View row = act.getLayoutInflater().inflate(R.layout.item_download, recentList, false);
             ((TextView) row.findViewById(R.id.dTitle)).setText(it.title);
             ((TextView) row.findViewById(R.id.dStatus)).setText(it.statusText(DownloadManagerX.get().speed(it.id)));
-            ((android.widget.ProgressBar) row.findViewById(R.id.dProgress)).setProgress(it.percent());
-            ImageView icon = row.findViewById(R.id.dIcon);
-            icon.setImageResource(it.audio == 1 ? R.drawable.ic_music : R.drawable.ic_movie);
+            RingView ring = row.findViewById(R.id.dRing);
+            ring.setPercent(it.percent());
+            ring.setState(it.status);
+            TextView pill = row.findViewById(R.id.dPill);
+            if (it.status == DownloadItem.DONE) {
+                pill.setText("مكتمل");
+                pill.setTextColor(act.getColor(R.color.success));
+                pill.setBackgroundTintList(android.content.res.ColorStateList.valueOf(act.getColor(R.color.success_soft)));
+            } else if (it.status == DownloadItem.RUNNING || it.status == DownloadItem.QUEUED) {
+                pill.setText(it.status == DownloadItem.RUNNING ? "جارٍ" : "بالانتظار");
+                pill.setTextColor(act.getColor(R.color.accent));
+                pill.setBackgroundTintList(android.content.res.ColorStateList.valueOf(act.getColor(R.color.accent_soft)));
+            } else {
+                pill.setText(it.status == DownloadItem.FAILED ? "فشل" : "متوقف");
+                pill.setTextColor(act.getColor(R.color.warn));
+                pill.setBackgroundTintList(android.content.res.ColorStateList.valueOf(act.getColor(R.color.warn_soft)));
+            }
             ImageView action = row.findViewById(R.id.dAction);
             action.setVisibility(View.GONE);
             row.setOnClickListener(new View.OnClickListener() {

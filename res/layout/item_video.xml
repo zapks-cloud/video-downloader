@@ -2,25 +2,27 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="wrap_content"
     android:layoutDirection="rtl" android:orientation="vertical">
-    <FrameLayout android:layout_width="match_parent" android:layout_height="112dp"
+    <FrameLayout android:layout_width="match_parent" android:layout_height="238dp"
         android:background="@drawable/bg_thumb">
         <ImageView android:id="@+id/vThumb" android:layout_width="match_parent" android:layout_height="match_parent"
             android:scaleType="centerCrop" android:contentDescription=""/>
+        <View android:layout_width="match_parent" android:layout_height="match_parent"
+            android:background="@drawable/bg_poster_scrim"/>
         <TextView android:id="@+id/vDur" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_gravity="bottom|start" android:layout_margin="6dp" android:background="@drawable/bg_pill"
-            android:textColor="@color/white" android:textSize="10sp" android:paddingStart="6dp" android:paddingEnd="6dp"
+            android:layout_gravity="bottom|start" android:layout_margin="8dp" android:background="@drawable/bg_pill"
+            android:textColor="@color/white" android:textSize="10sp" android:paddingStart="7dp" android:paddingEnd="7dp"
             android:paddingTop="2dp" android:paddingBottom="2dp" android:text=""/>
-        <ImageView android:id="@+id/vFav" android:layout_width="22dp" android:layout_height="22dp"
-            android:layout_gravity="top|end" android:layout_margin="6dp" android:src="@drawable/ic_star"
+        <ImageView android:id="@+id/vFav" android:layout_width="24dp" android:layout_height="24dp"
+            android:layout_gravity="top|end" android:layout_margin="8dp" android:src="@drawable/ic_star"
             android:tint="@color/warn" android:visibility="gone"/>
-        <ImageView android:id="@+id/vCheck" android:layout_width="26dp" android:layout_height="26dp"
-            android:layout_gravity="top|start" android:layout_margin="6dp" android:src="@drawable/ic_check"
-            android:background="@drawable/bg_icon_circle" android:tint="@color/accent" android:padding="4dp"
+        <ImageView android:id="@+id/vCheck" android:layout_width="28dp" android:layout_height="28dp"
+            android:layout_gravity="top|start" android:layout_margin="8dp" android:src="@drawable/ic_check"
+            android:background="@drawable/bg_icon_circle" android:tint="@color/accent" android:padding="5dp"
             android:visibility="gone"/>
     </FrameLayout>
     <TextView android:id="@+id/vTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:textColor="@color/text" android:textSize="13sp" android:textStyle="bold" android:layout_marginTop="8dp"
-        android:maxLines="2" android:ellipsize="end"/>
+        android:maxLines="2" android:ellipsize="end" android:lineSpacingExtra="2dp"/>
     <TextView android:id="@+id/vMeta" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:textColor="@color/text_dim" android:textSize="11sp" android:layout_marginTop="2dp"/>
+        android:textColor="@color/text_dim" android:textSize="12sp" android:layout_marginTop="3dp"/>
 </LinearLayout>

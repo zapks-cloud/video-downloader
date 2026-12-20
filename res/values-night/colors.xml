@@ -3,11 +3,11 @@
     <color name="accent">#8B7BFF</color>
     <color name="accent2">#5C9DFF</color>
     <color name="accent_soft">#338B7BFF</color>
-    <color name="bg">#0B0D12</color>
-    <color name="surface">#151922</color>
-    <color name="surface2">#1D2330</color>
+    <color name="bg">#080A0F</color>
+    <color name="surface">#12151D</color>
+    <color name="surface2">#1A1F2B</color>
     <color name="text">#F2F4F8</color>
-    <color name="text_dim">#9AA3B2</color>
+    <color name="text_dim">#AEB7C6</color>
     <color name="divider">#242B38</color>
     <color name="success">#34D399</color>
     <color name="warn">#FBBF24</color>
@@ -16,4 +16,9 @@
     <color name="black">#000000</color>
     <color name="ic_bg">#12151C</color>
     <color name="player_bg">#000000</color>
+    <color name="success_soft">#2634D399</color>
+    <color name="warn_soft">#26FBBF24</color>
+    <color name="accent2_soft">#265C9DFF</color>
+    <color name="ring_track">#2A3242</color>
+    <color name="poster_scrim">#CC000000</color>
 </resources>

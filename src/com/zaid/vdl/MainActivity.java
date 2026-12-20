@@ -85,6 +85,7 @@ public class MainActivity extends Activity {
             item.setGravity(Gravity.CENTER);
             item.setPadding(0, 6, 0, 4);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+            lp.setMargins(dp(6), dp(2), dp(6), 0);
             item.setLayoutParams(lp);
 
             ImageView ic = new ImageView(this);
@@ -125,6 +126,7 @@ public class MainActivity extends Activity {
             iconViews[k].setColorFilter(color);
             labelViews[k].setTextColor(color);
             iconViews[k].setAlpha(on ? 1f : 0.85f);
+            items[k].setBackgroundResource(on ? R.drawable.bg_nav_active : 0);
         }
         tabs[i].refresh();
     }
